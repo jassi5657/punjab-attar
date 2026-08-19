@@ -1,0 +1,39 @@
+.scrollfx__bar-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
+  background: transparent;
+}
+.scrollfx__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--violet), var(--gold-soft) 55%, var(--rose));
+  will-change: transform;
+}
+
+.scrollfx__glow {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    520px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(217, 183, 106, 0.09),
+    transparent 65%
+  );
+  will-change: background;
+}
+
+@media (max-width: 780px) {
+  .scrollfx__glow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollfx__bar { transition: none; }
+}

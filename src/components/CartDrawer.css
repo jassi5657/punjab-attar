@@ -1,0 +1,206 @@
+.cartdrawer__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 4, 3, 0.6);
+  backdrop-filter: blur(4px);
+  animation: cartFade 0.25s ease-out;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@keyframes cartFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cartdrawer {
+  width: min(420px, 100%);
+  height: 100%;
+  background: linear-gradient(160deg, var(--panel), var(--bg-soft));
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  animation: cartSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cartSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.cartdrawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.cartdrawer__head h3 {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.cartdrawer__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, color 0.3s;
+}
+.cartdrawer__close:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.cartdrawer__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 2rem;
+  color: var(--ink-dim);
+}
+.cartdrawer__empty span {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  max-width: 26ch;
+}
+
+.cartdrawer__list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cartdrawer__item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cartdrawer__bottle {
+  width: 54px;
+  flex: 0 0 auto;
+}
+
+.cartdrawer__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cartdrawer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cartdrawer__info h4 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cartdrawer__size {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cartdrawer__remove {
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  padding: 4px;
+  transition: color 0.3s;
+  flex: 0 0 auto;
+}
+.cartdrawer__remove:hover {
+  color: var(--rose);
+}
+
+.cartdrawer__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.cartdrawer__qty button {
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  width: 18px;
+}
+.cartdrawer__qty span {
+  font-size: 0.85rem;
+  color: var(--ink);
+  min-width: 1ch;
+  text-align: center;
+}
+
+.cartdrawer__price {
+  font-size: 0.9rem;
+  color: var(--gold-soft);
+}
+
+.cartdrawer__foot {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.cartdrawer__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+.cartdrawer__total strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.cartdrawer__checkout {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  color: #1a1420;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.cartdrawer__checkout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(217, 183, 106, 0.28);
+}
